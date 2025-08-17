@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر [اسم منتجك]</title>
+    <style>
+        body { font-family: system-ui, sans-serif; margin: 0; background-color: #f9f9f9; color: #333; }
+        .container { max-width: 800px; margin: 20px auto; padding: 20px; background-color: #fff; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h1, h2, h3 { text-align: center; }
+        .product-section { display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 30px; }
+        .product-image { flex: 1; min-width: 300px; }
+        .product-image img { width: 100%; border-radius: 8px; }
+        .product-details { flex: 1; min-width: 300px; }
+        .price { font-size: 24px; font-weight: bold; color: #2c7a4b; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+        .form-group input, .form-group select { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        .submit-button { width: 100%; padding: 15px; background-color: #e54b4b; color: white; border: none; border-radius: 5px; font-size: 18px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>اكتشفي سر جمالك مع [اسم منتجك]</h1>
+        </header>
+        <main>
+            <section class="product-section">
+                <div class="product-image">
+                    <img src="https://via.placeholder.com/400" alt="صورة المنتج">
+                </div>
+                <div class="product-details">
+                    <h2>[اسم المنتج الكامل]</h2>
+                    <p class="price">3,500 د.ج</p>
+                    <p>هنا تضع وصفاً جذاباً للمنتج. اشرح فوائده، مكوناته الطبيعية، وكيف سيغير من روتين جمال زبونتك.</p>
+                </div>
+            </section>
+            <section class="order-form">
+                <h3>اطلبي الآن!</h3>
+                <form id="orderForm">
+                    <div class="form-group"><label for="name">الاسم الكامل</label><input type="text" id="name" required></div>
+                    <div class="form-group"><label for="phone">رقم الهاتف</label><input type="tel" id="phone" required></div>
+                    <div class="form-group">
+                        <label for="wilaya">اختيار الولاية</label>
+                        <select id="wilaya" required>
+                            <option value="">-- اختر ولايتك --</option>
+                            <option value="الجزائر">16 - الجزائر</option>
+                            <option value="وهران">31 - وهران</option>
+                            <option value="قسنطينة">25 - قسنطينة</option>
+                            <option value="عنابة">23 - عنابة</option>
+                            <option value="سطيف">19 - سطيف</option>
+                            </select>
+                    </div>
+                    <div class="form-group"><label for="quantity">الكمية</label><input type="number" id="quantity" value="1" min="1" required></div>
+                    <button type="submit" class="submit-button">أكـــد الطــلـــب</button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.getElementById('orderForm').addEventListener('submit', function(event) {
+            // منع الفورم من الإرسال الفعلي
+            event.preventDefault();
+
+            // جمع البيانات من الحقول
+            const order = {
+                id: Date.now(), // رقم فريد للطلب
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value,
+                wilaya: document.getElementById('wilaya').value,
+                quantity: document.getElementById('quantity').value,
+                date: new Date().toLocaleString('ar-DZ')
+            };
+
+            // جلب الطلبات القديمة من الذاكرة أو إنشاء قائمة جديدة
+            let orders = JSON.parse(localStorage.getItem('orders')) || [];
+            
+            // إضافة الطلب الجديد للقائمة
+            orders.push(order);
+            
+            // حفظ القائمة المحدثة في الذاكرة المؤقتة للمتصفح
+            localStorage.setItem('orders', JSON.stringify(orders));
+            
+            // توجيه الزبون إلى صفحة الشكر
+            window.location.href = 'merci.html';
+        });
+    </script>
+</body>
+</html>
